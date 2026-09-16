@@ -108,13 +108,13 @@ function menu (){
 
 	read -p "Install custom GTK theming? (yes/no) [yes]:" theming
 	theming=${theming:-yes}
- 
+
 	read -p "Configure nano text editor? (yes/no) [no]:" nano_config
 	nano_config=${nano_config:-no}
 
 	read -p "Install on a laptop? (yes/no) [no]:" laptop_mode
 	laptop_mode=${laptop_mode:-no}
- 
+
 	if [[ $wm != "sway" && $wm != "labwc" ]]; then
 		read -p "Enable amdgpu xorg tearfree? (yes/no) [no]:" amdgpu_config
 		amdgpu_config=${amdgpu_config:-no}
@@ -125,7 +125,7 @@ function menu (){
 			xlibre=${xlibre:-no}
 		fi
 	fi
- 
+
 	read -p "Install QEMU and Virt-Manager? (yes/no) [no]:" qemu
 	qemu=${qemu:-no}
 
@@ -440,7 +440,7 @@ function install(){
 			install_packages lxpolkit software-properties-gtk
 		fi
 	fi
- 
+
 	# setup apt update notification
 	sudo mkdir -p /etc/cron.hourly
 	#sudo cp ./config/apt_notifier /etc/cron.hourly
@@ -510,7 +510,7 @@ function install(){
 			sudo wget -NP /etc/apt/sources.list.d/ https://dl.winehq.org/wine-builds/$ID/dists/$CODENAME/winehq-$CODENAME.sources
 			install_packages winehq-stable
 		fi
-  
+
 		# install lutris dependencies
 		install_packages python3-lxml python3-setproctitle python3-magic gir1.2-webkit2-4.1 cabextract libgnutls30t64 \
 			fluid-soundfont-gs vulkan-tools python3-protobuf python3-evdev fluidsynth gamemode 7zip p7zip psmisc \
@@ -563,7 +563,7 @@ function install(){
 		# https://www.phoronix.com/news/Linux-6.14-NTSYNC-Driver-Ready
 		load_kernel_module ntsync
 	fi
-    
+
 	# install and configure smartd to monitor disks
 	if [[ $smartd == "yes" ]]; then
 		# edit /etc/smartd.conf with DEVICESCAN -a -o on -S on -n standby,q -W 4,50,55 -m @smartdnotify -M daily
@@ -636,7 +636,7 @@ function install(){
 		git clone https://www.opencode.net/phob1an/buuf-icons-for-plasma.git /tmp/buuf-icons-for-plasma
 		mkdir -p $HOME/.icons/buuf-icons-for-plasma
 		cp -r /tmp/buuf-icons-for-plasma/{16x16,22x22,32x32,48x48,64x64,128x128,index.theme,licenses} $HOME/.icons/buuf-icons-for-plasma
-  
+
 		# install Gruvbox-Plus-Dark icon theme
 		git clone https://github.com/SylEleuth/gruvbox-plus-icon-pack.git /tmp/gruvbox-plus-icon-pack
 		mkdir -p $HOME/.icons
@@ -655,7 +655,7 @@ function install(){
 			git clone https://github.com/dracula/lxterminal.git /tmp/lxterminal
 			mkdir -p $HOME/.config/lxterminal/
 			cp /tmp/lxterminal/lxterminal.conf $HOME/.config/lxterminal/
-   
+
 			# install lxterminal catppuccin theme
 			git clone https://github.com/catppuccin/lxterminal /tmp/lxterminal-catppuccin
 			mkdir -p $HOME/.config/lxterminal/
@@ -762,7 +762,7 @@ function install(){
 			#remove and disable snapd packages for Ubuntu
 			remove_packages snapd
 			echo -e 'Package: snapd\nPin: release a=*\nPin-Priority: -10' | sudo tee /etc/apt/preferences.d/nosnap.pref
-     
+
 			# install firefox package from mozilla repo
 			sudo install -d -m 0755 /etc/apt/keyrings
 			wget -q https://packages.mozilla.org/apt/repo-signing-key.gpg -O- | \
@@ -801,11 +801,11 @@ function install(){
 			echo -e "# Let NetworkManager manage all devices on this system\nnetwork:\n  version: 2\n  renderer: NetworkManager" | \
 			sudo tee /etc/netplan/01-network-manager-all.yaml
 		else
-			sudo cp /etc/NetworkManager/NetworkManager.conf /etc/NetworkManager/NetworkManager.conf.bak
-			sudo sed -i 's/managed=false/managed=true/g' /etc/NetworkManager/NetworkManager.conf
+			#sudo cp /etc/NetworkManager/NetworkManager.conf /etc/NetworkManager/NetworkManager.conf.bak
+			#sudo sed -i 's/managed=false/managed=true/g' /etc/NetworkManager/NetworkManager.conf
 			sudo mv /etc/network/interfaces /etc/network/interfaces.bak
 			head -9 /etc/network/interfaces.bak | sudo tee /etc/network/interfaces
-			sudo systemctl disable networking.service
+			disable_services networking.service
 		fi
 		# disable NetworkManager-wait-online.service
 		disable_services NetworkManager-wait-online.service
@@ -903,7 +903,7 @@ if [[ $wm != "sway" && $wm != "labwc" ]]; then
 printf "AMDGPU Xorg Config      : $amdgpu_config\n"
 printf "Install Xscreensaver    : $xscreensaver\n"
 if [[ $CODENAME == "trixie" ]]; then
-printf "Install XLibre			: $xlibre\n"
+printf "Install XLibre          : $xlibre\n"
 fi
 fi
 printf "QEMU KVM                : $qemu\n"
