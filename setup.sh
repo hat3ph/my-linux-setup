@@ -519,7 +519,7 @@ function install(){
 		# install lutris
 		if [[ -n "$(uname -a | grep Ubuntu)" ]]; then
 			# https://github.com/lutris/lutris/releases
-			wget -P /tmp https://github.com/lutris/lutris/releases/download/v0.5.22/lutris_0.5.22_all.deb
+			wget -P /tmp https://github.com/lutris/lutris/releases/download/v0.5.23/lutris_0.5.23_all.deb
 			sudo dpkg -i /tmp/lutris*.deb
 		else
 			# https://software.opensuse.org/download.html?project=home%3Astrycore&package=lutris
